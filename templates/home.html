@@ -1,0 +1,358 @@
+<title>Boston Housing AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f4f7fb;
+        color: #172033;
+    }
+
+    header {
+        background: white;
+        padding: 22px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e5eaf1;
+    }
+
+    .logo {
+        font-size: 23px;
+        font-weight: 800;
+        color: #2563eb;
+    }
+
+    .logo span {
+        color: #172033;
+    }
+
+    .header-tag {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 55px 20px 35px;
+    }
+
+    .tag {
+        display: inline-block;
+        background: #e8f0ff;
+        color: #2563eb;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: 800;
+        margin-bottom: 13px;
+    }
+
+    .hero h1 span {
+        color: #2563eb;
+    }
+
+    .hero p {
+        color: #718096;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .container {
+        max-width: 1050px;
+        margin: 0 auto 70px;
+        padding: 0 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(30,50,90,0.06);
+        border: 1px solid #edf1f7;
+    }
+
+    .card-header {
+        margin-bottom: 28px;
+    }
+
+    .card-header h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .card-header p {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #2563eb;
+        margin: 28px 0 17px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #edf1f7;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #dce3ed;
+        border-radius: 9px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .hint {
+        font-size: 10px;
+        color: #94a3b8;
+    }
+
+    .predict-btn {
+        width: 100%;
+        margin-top: 32px;
+        padding: 17px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .predict-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 25px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .result h3 {
+        color: #2563eb;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .result p {
+        font-size: 25px;
+        font-weight: 800;
+        color: #172033;
+    }
+
+    .result small {
+        display: block;
+        margin-top: 8px;
+        color: #64748b;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    @media(max-width: 750px) {
+        .form-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+            padding: 25px 18px;
+        }
+    }
+
+    @media(max-width: 480px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        header {
+            padding: 18px 5%;}
+
+        .header-tag {
+            font-size: 10px;
+        }
+    }
+</style>
+<div class="tag">AI POWERED REAL ESTATE</div>
+
+<h1>
+    Boston House <span>Price Prediction</span>
+</h1>
+
+<p>
+    Enter the property and neighborhood information
+    <br>
+    to predict the estimated house price using Machine Learning.
+</p>
+<div class="card">
+
+    <div class="card-header">
+        <h2>Property Information</h2>
+        <p>Complete all 13 features to generate a prediction.</p>
+    </div>
+
+    <form action="{{ url_for('predict') }}" method="POST">
+
+        <div class="section-title">
+            Neighborhood Information
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>CRIM - Crime Rate</label>
+                <input type="number" name="CRIM"
+                       step="any" min="0" required>
+                <span class="hint">Per capita crime rate</span>
+            </div>
+
+            <div class="form-group">
+                <label>ZN - Residential Land</label>
+                <input type="number" name="ZN"
+                       step="any" min="0" required>
+                <span class="hint">Residential land proportion</span>
+            </div>
+
+            <div class="form-group">
+                <label>INDUS - Industrial Area</label>
+                <input type="number" name="INDUS"
+                       step="any" min="0" required>
+                <span class="hint">Non-retail business acres</span>
+            </div>
+
+            <div class="form-group">
+                <label>CHAS - Charles River</label>
+                <input type="number" name="CHAS"
+                       min="0" max="1" step="1" required>
+                <span class="hint">0 = No, 1 = Yes</span>
+            </div>
+
+            <div class="form-group">
+                <label>NOX - Nitric Oxides</label>
+                <input type="number" name="NOX"
+                       step="any" min="0" required>
+                <span class="hint">Nitric oxide concentration</span>
+            </div>
+
+            <div class="form-group">
+                <label>RM - Average Rooms</label>
+                <input type="number" name="RM"
+                       step="any" min="0" required>
+                <span class="hint">Average rooms per dwelling</span>
+            </div>
+
+            <div class="form-group">
+                <label>AGE - Building Age</label>
+                <input type="number" name="AGE"
+                       step="any" min="0" max="100" required>
+                <span class="hint">Proportion of older units (%)</span>
+            </div>
+
+            <div class="form-group">
+                <label>DIS - Employment Distance</label>
+                <input type="number" name="DIS"
+                       step="any" min="0" required>
+                <span class="hint">Weighted distance to centers</span>
+            </div>
+
+            <div class="form-group">
+                <label>RAD - Highway Access</label>
+                <input type="number" name="RAD"
+                       step="1" min="1" required>
+                <span class="hint">Accessibility index</span>
+            </div>
+
+            <div class="form-group">
+                <label>TAX - Property Tax</label>
+                <input type="number" name="TAX"
+                       step="any" min="0" required>
+                <span class="hint">Tax rate per $10,000</span>
+            </div>
+
+            <div class="form-group">
+                <label>PTRATIO - Pupil Teacher Ratio</label>
+                <input type="number" name="PTRATIO"
+                       step="any" min="0" required>
+                <span class="hint">Students per teacher</span>
+            </div>
+
+            <div class="form-group">
+                <label>B - Population Variable</label>
+                <input type="number" name="B"
+                       step="any" required>
+                <span class="hint">B variable from dataset</span>
+            </div>
+
+            <div class="form-group">
+                <label>LSTAT - Lower Status</label>
+<input type="number" name="LSTAT"
+                       step="any" min="0" max="100" required>
+                <span class="hint">Population percentage</span>
+            </div>
+
+        </div>
+
+        <button type="submit" class="predict-btn">
+            Predict House Price →
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        <h3>PREDICTED HOUSE PRICE</h3>
+        <p>{{ prediction_text }}</p>
+        <small>MEDV is measured in thousands of US dollars.</small>
+    </div>
+    {% endif %}
+
+</div>
